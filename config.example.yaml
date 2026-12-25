@@ -1,0 +1,14 @@
+# Example configuration shape only. Never commit real identifiers or
+# credentials; this tool takes credential metadata, never raw secret values.
+credentials:
+  - name: station-a-checkin        # invented label
+    role: station_system           # checkin / account_read only
+    shape: opaque
+  - name: station-a-inference      # invented label
+    role: inference_key            # inference only
+    shape: sk_prefixed
+planned_calls:
+  - credential: station-a-checkin
+    action: checkin
+  - credential: station-a-inference
+    action: inference
